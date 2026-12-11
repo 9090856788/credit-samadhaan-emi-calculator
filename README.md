@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, responsive Loan EMI Calculator built with **React**, **TypeScript**, and **Vite**. It lets users enter a loan amount, annual interest rate, and tenure to estimate their monthly EMI, total interest payable, total repayment, and principal-vs-interest breakdown in real time.
 
-Currently, two official plugins are available:
+## Preview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Loan EMI Calculator preview](docs/preview.png)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Real-time EMI Calculation**: Computes monthly EMI, total interest, total repayment, and instalment count using the standard reducing-balance formula.
+- **Input Validation**: Validates all inputs with clear inline error states and accessible `aria-invalid` / `aria-live` feedback:
+  - **Loan amount**: ₹1,000 to ₹10,00,00,000 (₹10 Cr)
+  - **Interest rate (per annum)**: 0% to 36% (handles 0% interest loans without division by zero)
+  - **Loan tenure**: 1 month (`1/12` year) to 30 years
+- **Payment Breakdown**: Displays a visual principal vs. interest split bar alongside Indian Rupee (`en-IN`) formatted figures.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 19** + **TypeScript**
+- **Vite**
+- **Lucide React** for icons
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Project Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── components/
+│   ├── EmiSummary.tsx      # Monthly EMI, total interest, and total repayment card
+│   ├── LoanBreakdown.tsx   # Principal vs. interest visual bar and legend
+│   ├── LoanForm.tsx        # Loan amount, interest rate, and tenure inputs
+│   └── NumberField.tsx     # Reusable numeric input with validation & accessibility
+├── types/
+│   └── loan.ts             # LoanInputs and EmiResult TypeScript interfaces
+├── utils/
+│   └── emiCalculator.ts    # Reducing-balance EMI calculation logic
+├── App.tsx                 # State management, validation, and layout
+├── main.tsx                # Application entry point
+└── styles.css              # Component and responsive layout styles
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## EMI Formula
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+For a principal $P$, monthly interest rate $r = \frac{\text{annual rate}}{12 \times 100}$, and tenure $n = \text{years} \times 12$ months:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+$$\text{EMI} = \frac{P \cdot r \cdot (1 + r)^n}{(1 + r)^n - 1}$$
 
-```
+When the interest rate is `0%`, the monthly EMI simplifies to $P / n$.
+
+## Getting Started
+
+1. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+2. **Start the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+3. **Build for production**
+
+   ```bash
+   npm run build
+   ```
+
+4. **Run linter / preview production build**
+
+   ```bash
+   npm run lint
+   npm run preview
+   ```
+
+  
